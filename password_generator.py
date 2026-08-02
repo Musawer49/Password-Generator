@@ -1,7 +1,17 @@
 import random
 import string
 
-length = int(input("Enetr the password length: "))
+while True:
+    try:
+        length = int(input("Enter the password length: "))
+
+        if length <= 0:
+            print("Password length must be greater than 0.")
+        else:
+            break
+
+    except ValueError:
+        print("Please enter a valid number.")
 
 use_letters = input("Include letters? (y/n): ").lower() == "y"
 use_digits = input("Include numbers? (y/n): ").lower() == "y"
@@ -23,8 +33,9 @@ if not characters:
     exit()
     
 password = ""
-for i in range(length):
-    password += random.choice(characters)
+
+for _ in range(length):
+    password += random.choice(characters) 
 
 print("\nGenerated Password:")
 print(password)
