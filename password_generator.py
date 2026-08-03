@@ -1,41 +1,59 @@
 import random
 import string
 
-while True:
-    try:
-        length = int(input("Enter the password length: "))
+def generate_password(length, characters):
+    password = ""
 
-        if length <= 0:
-            print("Password length must be greater than 0.")
-        else:
-            break
+    for _ in range(length):
+        password += random.choice(characters)
 
-    except ValueError:
-        print("Please enter a valid number.")
+    return password
 
-use_letters = input("Include letters? (y/n): ").lower() == "y"
-use_digits = input("Include numbers? (y/n): ").lower() == "y"
-use_symbols = input("Include symbols? (y/n): ").lower() == "y"
+while True: 
+    while True:
+        try:
+            length = int(input("Enter the password length: "))
 
-characters = ""
+            if length <= 0:
+                print("Password length must be greater than 0.")
 
-if use_letters:
-    characters += string.ascii_letters
+            elif length < 8:
+                print("Warning: Passwords shorter than 8 characters are considered weak.")
+                break
 
-if use_digits:
-    characters += string.digits
+            else:
+                break
 
-if use_symbols:
-    characters += string.punctuation
+        except ValueError:
+            print("Please enter a valid number.")
 
-if not characters:
-    print("You must select at least one character type.")
-    exit()
+    def get_characters():
+        use_letters = input("Include letters? (y/n): ").lower() == "y"
+        use_digits = input("Include numbers? (y/n): ").lower() == "y"
+        use_symbols = input("Include symbols? (y/n): ").lower() == "y"
+
+    characters = ""
+
+    if get_characters():
+        characters += string.ascii_letters
+
+    if get_characters():
+        characters += string.digits
+
+    if get_characters():
+        characters += string.punctuation
+
+    if not characters:
+        print("You must select at least one character type.")
+        exit()
     
-password = ""
+    password = generate_password(length, characters) 
 
-for _ in range(length):
-    password += random.choice(characters) 
+    print("\nGenerated Password:")
+    print(password)
 
-print("\nGenerated Password:")
-print(password)
+    again = input("\nGenerate another password? (y/n): ").lower()
+
+    if again != "y":
+        print("Goodbye!")
+        break
