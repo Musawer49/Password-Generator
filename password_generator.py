@@ -23,9 +23,9 @@ def generate_password(length, characters, use_letters, use_digits, use_symbols):
 
 
 def get_characters():
-    use_letters = input("Include letters? (y/n): ").lower() == "y"
-    use_digits = input("Include numbers? (y/n): ").lower() == "y"
-    use_symbols = input("Include symbols? (y/n): ").lower() == "y"
+    use_letters = get_yes_no("Include letters? (y/n): ")
+    use_digits = get_yes_no("Include numbers? (y/n): ")
+    use_symbols = get_yes_no("Include symbols? (y/n): ")
 
     characters = ""
 
@@ -40,6 +40,24 @@ def get_characters():
 
     return characters, use_letters, use_digits, use_symbols
 
+def get_yes_no(prompt):
+    while True:
+        choice = input(prompt).lower()
+
+        if choice == "y":
+            return True
+        elif choice == "n":
+            return False
+        else:
+            print("Please enter only 'y' or 'n'.")
+
+def password_strength(length):
+    if length < 8:
+        return "Weak"
+    elif length < 12:
+        return "Medium"
+    else:
+        return "Strong"
 
 while True:
 
@@ -68,8 +86,14 @@ while True:
 
     password = generate_password(length, characters, use_letters, use_digits, use_symbols)
 
-    print("\nGenerated Password:")
-    print(password)
+    print("\n========== Password Details ==========")
+    print(f"Generated Password : {password}")
+    print(f"Password Length    : {length}")
+    print(f"Contains Letters   : {'Yes' if use_letters else 'No'}")
+    print(f"Contains Numbers   : {'Yes' if use_digits else 'No'}")
+    print(f"Contains Symbols   : {'Yes' if use_symbols else 'No'}")
+    print(f"Password Strength  : {password_strength(length)}")
+    print("======================================")
 
     again = input("\nGenerate another password? (y/n): ").lower()
 
